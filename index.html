@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Girasol Perfecto</title>
+    <style>
+        body {
+            background-color: #FFB6C1;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .garden {
+            position: relative;
+            width: 200px;
+            height: 400px; /* Espacio total para la planta */
+        }
+
+        /* 1. TALLO: Posicionado abajo */
+        .stem {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 0;
+            background: #2d5a27;
+            border-radius: 5px;
+            animation: growStem 2s ease-out forwards;
+        }
+
+        /* 2. HOJAS: Salen del tallo */
+        .leaf {
+            position: absolute;
+            width: 45px;
+            height: 25px;
+            background: #2d5a27;
+            opacity: 0;
+            transform: scale(0);
+            animation: growPop 0.8s ease-out forwards;
+        }
+        .l1 { bottom: 100px; left: -40px; border-radius: 50% 0 50% 0; animation-delay: 1.2s; }
+        .l2 { bottom: 160px; right: -40px; border-radius: 0 50% 0 50%; animation-delay: 1.7s; }
+
+        /* 3. CABEZA DE LA FLOR: Justo arriba del tallo final */
+        .flower-head {
+            position: absolute;
+            bottom: 250px; /* Se queda arriba cuando el tallo llega a 250px */
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: growPop 1s cubic-bezier(0.17, 0.67, 0.83, 1.5) forwards 2.5s;
+        }
+
+        .center {
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle, #5d3a1a, #301b08);
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* 4. PÉTALOS */
+        .petal {
+            position: absolute;
+            width: 30px;
+            height: 85px;
+            background: #FFD700;
+            border-radius: 50% 50% 20% 20%;
+            border: 1px solid #FFA500;
+            transform-origin: bottom center;
+            opacity: 0;
+            bottom: 35px; /* Empiezan en el centro del círculo café */
+            animation: growPetal 0.5s ease-out forwards;
+        }
+
+        /* ANIMACIONES */
+        @keyframes growStem {
+            to { height: 250px; }
+        }
+
+        @keyframes growPop {
+            to { opacity: 1; transform: translateX(-50%) scale(1); }
+        }
+
+        /* Para las hojas que no llevan translate -50% */
+        @keyframes growLeaf {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes growPetal {
+            0% { opacity: 0; transform: scale(0) rotate(var(--r)); }
+            100% { opacity: 1; transform: scale(1) rotate(var(--r)); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="garden">
+        <div class="stem">
+            <div class="leaf l1" style="animation: growLeaf 0.8s ease-out forwards 1.2s;"></div>
+            <div class="leaf l2" style="animation: growLeaf 0.8s ease-out forwards 1.7s;"></div>
+        </div>
+
+        <div class="flower-head">
+            <div class="center"></div>
+            <div class="petal" style="--r: 0deg;   animation-delay: 3.5s;"></div>
+            <div class="petal" style="--r: 30deg;  animation-delay: 3.7s;"></div>
+            <div class="petal" style="--r: 60deg;  animation-delay: 3.9s;"></div>
+            <div class="petal" style="--r: 90deg;  animation-delay: 4.1s;"></div>
+            <div class="petal" style="--r: 120deg; animation-delay: 4.3s;"></div>
+            <div class="petal" style="--r: 150deg; animation-delay: 4.5s;"></div>
+            <div class="petal" style="--r: 180deg; animation-delay: 4.7s;"></div>
+            <div class="petal" style="--r: 210deg; animation-delay: 4.9s;"></div>
+            <div class="petal" style="--r: 240deg; animation-delay: 5.1s;"></div>
+            <div class="petal" style="--r: 270deg; animation-delay: 5.3s;"></div>
+            <div class="petal" style="--r: 300deg; animation-delay: 5.5s;"></div>
+            <div class="petal" style="--r: 330deg; animation-delay: 5.7s;"></div>
+        </div>
+    </div>
+
+</body>
+</html>
